@@ -1,0 +1,348 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer, B2B travel agent, or administrator profile with role and verification state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "mobile": { "type": "string", "maxLength": 24 },
+        "role": { "type": "string", "enum": ["customer", "agent", "admin"] },
+        "agentStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected", "suspended"] },
+        "agencyName": { "type": "string", "maxLength": 140 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "officeAddress": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "gstin": { "type": "string", "maxLength": 20 },
+        "pan": { "type": "string", "maxLength": 20 },
+        "website": { "type": "string", "maxLength": 160 },
+        "creditLimit": { "type": "number" },
+        "creditUsed": { "type": "number" },
+        "customerId": { "type": "string", "maxLength": 40, "pattern": "^IR-CUST-[0-9]{4}-[0-9]{6}$" },
+        "authProvider": { "type": "string", "enum": ["password", "google"] },
+        "emailVerified": { "type": "boolean" },
+        "registeredAtIso": { "type": "string", "maxLength": 40 },
+        "registrationEmailStatus": { "type": "string", "enum": ["Sent", "Failed", "Not Configured", "Pending"] },
+        "welcomeEmailStatus": { "type": "string", "enum": ["Sent", "Failed", "Not Configured", "Pending"] },
+        "emailDeliveryNote": { "type": "string", "maxLength": 300 },
+        "termsAccepted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "mobile", "role", "agentStatus", "termsAccepted", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Administrator registry mapping Firebase Auth UIDs to platform admin privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedAt"]
+    },
+    "TravelPackage": {
+      "title": "TravelPackage",
+      "description": "Publicly browsable domestic or international holiday package with B2C pricing and itinerary. Never stores B2B agent rates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "scope": { "type": "string", "enum": ["domestic", "international"] },
+        "region": { "type": "string", "maxLength": 100 },
+        "destination": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Honeymoon", "Family", "Group Tours", "Luxury", "Adventure", "Weekend Getaways"] },
+        "durationNights": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "durationLabel": { "type": "string", "maxLength": 40 },
+        "startingPriceInr": { "type": "number" },
+        "priceDisplayMode": { "type": "string", "enum": ["fixed", "enquire"] },
+        "hotelCategory": { "type": "string", "enum": ["3 Star", "4 Star", "5 Star", "Boutique Luxury"] },
+        "mealPlan": { "type": "string", "enum": ["EP", "CP", "MAP", "AP"] },
+        "transport": { "type": "string", "enum": ["Private", "Shared"] },
+        "transfers": { "type": "string", "enum": ["Included", "Excluded"] },
+        "availability": { "type": "string", "enum": ["Available", "On Request", "Sold Out"] },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "sightseeing": { "type": "array" },
+        "inclusions": { "type": "array" },
+        "exclusions": { "type": "array" },
+        "cancellationPolicy": { "type": "string", "maxLength": 600 },
+        "itinerary": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "title", "scope", "region", "destination", "category", "durationNights", "durationDays", "durationLabel", "startingPriceInr", "priceDisplayMode", "hotelCategory", "mealPlan", "transport", "transfers", "availability", "published", "featured", "imageUrl", "summary", "sightseeing", "inclusions", "exclusions", "cancellationPolicy", "itinerary", "updatedAt"]
+    },
+    "AgentPackageRate": {
+      "title": "AgentPackageRate",
+      "description": "Confidential B2B travel agent net rates, accessible strictly to approved agents and admins.",
+      "type": "object",
+      "properties": {
+        "packageId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "b2bRateInr": { "type": "number" },
+        "commissionNote": { "type": "string", "maxLength": 200 },
+        "minPax": { "type": "number" },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["packageId", "b2bRateInr", "commissionNote", "minPax", "validUntil", "updatedAt"]
+    },
+    "BookingCounter": {
+      "title": "BookingCounter",
+      "description": "Atomic sequential counter for generating unique IR-YYYY-NNNNNN booking identifiers.",
+      "type": "object",
+      "properties": {
+        "year": { "type": "number" },
+        "sequence": { "type": "number" }
+      },
+      "required": ["year", "sequence"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer or B2B travel agent holiday booking record with separated payment and booking statuses.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "maxLength": 40, "pattern": "^IR-[0-9]{4}-[0-9]{6}$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channel": { "type": "string", "enum": ["B2C", "B2B"] },
+        "agencyName": { "type": "string", "maxLength": 140 },
+        "packageId": { "type": "string", "maxLength": 128 },
+        "packageTitle": { "type": "string", "maxLength": 140 },
+        "destination": { "type": "string", "maxLength": 140 },
+        "durationLabel": { "type": "string", "maxLength": 40 },
+        "travelDate": { "type": "string", "maxLength": 32 },
+        "returnDate": { "type": "string", "maxLength": 32 },
+        "adults": { "type": "number" },
+        "children": { "type": "number" },
+        "rooms": { "type": "number" },
+        "childAges": { "type": "string", "maxLength": 100 },
+        "roomConfig": { "type": "string", "maxLength": 100 },
+        "tripType": { "type": "string", "maxLength": 40 },
+        "budgetRange": { "type": "string", "maxLength": 80 },
+        "leadName": { "type": "string", "maxLength": 120 },
+        "mobile": { "type": "string", "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 160 },
+        "specialRequirements": { "type": "string", "maxLength": 600 },
+        "totalAmountInr": { "type": "number" },
+        "amountPaidInr": { "type": "number" },
+        "balanceAmountInr": { "type": "number" },
+        "claimedAmountInr": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "discountInr": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Verification Pending", "Advance Paid", "Partially Paid", "Fully Paid", "Failed", "Refunded", "Partially Refunded"] },
+        "bookingStatus": { "type": "string", "enum": ["Pending", "Confirmed", "Cancellation Requested", "Cancelled"] },
+        "paymentOrderId": { "type": "string", "maxLength": 120 },
+        "paymentTransactionId": { "type": "string", "maxLength": 120 },
+        "paymentSignature": { "type": "string", "maxLength": 200 },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "upiUtrNumber": { "type": "string", "maxLength": 80 },
+        "paymentScreenshotUrl": { "type": "string", "maxLength": 300 },
+        "termsAccepted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "userId", "channel", "packageId", "packageTitle", "destination", "durationLabel", "travelDate", "returnDate", "adults", "children", "roomConfig", "leadName", "mobile", "email", "totalAmountInr", "amountPaidInr", "balanceAmountInr", "discountInr", "paymentStatus", "bookingStatus", "termsAccepted", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Travel enquiry, custom itinerary request, flight/hotel/visa/insurance request, or newsletter opt-in.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "enquiryCode": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["package", "custom_trip", "hotel", "flight", "visa", "insurance", "contact", "callback", "newsletter", "b2b_quote"] },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "mobile": { "type": "string", "maxLength": 24 },
+        "destination": { "type": "string", "maxLength": 140 },
+        "packageTitle": { "type": "string", "maxLength": 140 },
+        "scope": { "type": "string", "maxLength": 40 },
+        "source": { "type": "string", "maxLength": 80 },
+        "travelDate": { "type": "string", "maxLength": 40 },
+        "travellers": { "type": "string", "maxLength": 60 },
+        "budget": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["New", "In Progress", "Quoted", "Closed"] },
+        "adminNotes": { "type": "string", "maxLength": 600 },
+        "submittedAtIso": { "type": "string", "maxLength": 40 },
+        "emailNotificationStatus": { "type": "string", "enum": ["Sent", "Failed", "Not Configured", "Pending"] },
+        "emailMessageId": { "type": "string", "maxLength": 120 },
+        "emailDeliveryError": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "name", "email", "mobile", "destination", "message", "status", "createdAt"]
+    },
+    "CustomerReview": {
+      "title": "CustomerReview",
+      "description": "Verified traveller review moderated by admin prior to public publication.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "maxLength": 40 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "destination": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["Pending", "Published", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookingId", "authorName", "destination", "rating", "comment", "status", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount codes managed by administrators.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "discountPercent": { "type": "number" },
+        "maxDiscountInr": { "type": "number" },
+        "description": { "type": "string", "maxLength": 240 },
+        "active": { "type": "boolean" },
+        "validUntil": { "type": "string", "maxLength": 32 }
+      },
+      "required": ["code", "discountPercent", "maxDiscountInr", "description", "active", "validUntil"]
+    },
+    "TravelGuide": {
+      "title": "TravelGuide",
+      "description": "Editorial travel blog article and destination guide.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 60 },
+        "readTime": { "type": "string", "maxLength": 32 },
+        "excerpt": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "published": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 32 }
+      },
+      "required": ["slug", "title", "category", "readTime", "excerpt", "content", "imageUrl", "published", "publishedAt"]
+    },
+    "ManagedDestination": {
+      "title": "ManagedDestination",
+      "description": "Domestic or international destination managed via the Admin Console.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "scope": { "type": "string", "enum": ["domestic", "international"] },
+        "region": { "type": "string", "maxLength": 100 },
+        "highlights": { "type": "array" },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "scope", "region", "highlights", "description", "imageUrl", "featured", "active", "updatedAt"]
+    },
+    "PaymentSubmission": {
+      "title": "PaymentSubmission",
+      "description": "Manual UPI or Scan & Pay QR payment proof submitted by a customer for admin verification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "maxLength": 40, "pattern": "^IR-[0-9]{4}-[0-9]{6}$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "destination": { "type": "string", "maxLength": 140 },
+        "packageTitle": { "type": "string", "maxLength": 140 },
+        "totalAmountInr": { "type": "number" },
+        "claimedAmountInr": { "type": "number" },
+        "verifiedAmountInr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI Payment", "Scan & Pay QR Code"] },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "utrNumber": { "type": "string", "maxLength": 80 },
+        "screenshotUrl": { "type": "string", "maxLength": 300 },
+        "verificationStatus": { "type": "string", "enum": ["Pending", "Paid", "Partially Paid", "Failed"] },
+        "adminNotes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bookingId", "userId", "customerName", "customerEmail", "destination", "packageTitle", "totalAmountInr", "claimedAmountInr", "verifiedAmountInr", "paymentMethod", "upiId", "utrNumber", "screenshotUrl", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "EmailLog": {
+      "title": "EmailLog",
+      "description": "Audit log of transactional email dispatches and provider verification results.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "event": { "type": "string", "maxLength": 60 },
+        "recipientEmail": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "relatedId": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Sent", "Failed", "Not Configured", "Pending"] },
+        "provider": { "type": "string", "maxLength": 40 },
+        "providerMessageId": { "type": "string", "maxLength": 120 },
+        "errorMessage": { "type": "string", "maxLength": 300 },
+        "createdAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "event", "recipientEmail", "subject", "status", "provider", "createdAtIso", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer, B2B agent, and admin accounts. Read restricted to owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry for RBAC checks."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/TravelPackage" },
+      "description": "Publicly viewable holiday package catalog."
+    },
+    "/destinations/{destinationId}": {
+      "schema": { "$ref": "#/entities/ManagedDestination" },
+      "description": "Domestic and international destinations managed via Admin Console."
+    },
+    "/agentRates/{packageId}": {
+      "schema": { "$ref": "#/entities/AgentPackageRate" },
+      "description": "Confidential B2B travel agent net rates, restricted to approved agents and admins."
+    },
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/BookingCounter" },
+      "description": "Atomic sequential counter for IR-YYYY-NNNNNN booking identifiers."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Holiday bookings scoped to owner or admin."
+    },
+    "/paymentSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/PaymentSubmission" },
+      "description": "Manual UPI & QR payment proofs pending administrator verification."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer enquiries, custom itinerary requests, and service leads."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/CustomerReview" },
+      "description": "Verified traveller reviews moderated prior to publication."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Active promotional discount coupons."
+    },
+    "/blogs/{blogId}": {
+      "schema": { "$ref": "#/entities/TravelGuide" },
+      "description": "Editorial travel guides and destination articles."
+    },
+    "/emailLogs/{logId}": {
+      "schema": { "$ref": "#/entities/EmailLog" },
+      "description": "Transactional email delivery audit logs accessible strictly to administrators."
+    }
+  }
+}

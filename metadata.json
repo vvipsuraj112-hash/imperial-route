@@ -1,0 +1,6 @@
+{
+  "name": "Imperial Route",
+  "description": "Making Memories Worldwide — Domestic & International luxury travel booking platform for B2C travellers and B2B travel agents in India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
